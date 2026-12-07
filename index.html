@@ -17,7 +17,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #bacde7;border-ra
 <header><div class="top"><div><div class="logo">企业税票贷 · 管理后台</div><div class="sub">独立管理员登录 · 与客户网站共享同一数据库</div></div><div class="flex"><span id="signed-name" class="muted"></span><button id="signout" class="secondary" type="button" hidden>退出后台</button></div></div></header>
 <main>
 <section id="login-view" class="center"><div class="card"><h2>管理员专属登录</h2><p class="muted">仅数据库授权的唯一管理员账号能够查看客户申请和审核资料。客户账号无法访问。</p>
-<form id="login-form"><div class="field"><label for="email">管理员邮箱</label><input id="email" type="email" required autocomplete="username"></div><div class="field"><label for="password">登录密码</label><input id="password" type="password" required autocomplete="current-password"></div><button id="login-button" type="submit" disabled>登录管理后台</button></form>
+<form id="login-form"><div class="field"><label for="email">管理员邮箱</label><input id="email" type="email" required autocomplete="username"></div><div class="field"><label for="password">登录密码</label><input id="password" type="password" required autocomplete="current-password"></div><button id="login-button" type="submit">登录管理后台</button></form>
 <p class="muted">本后台不开放公开注册。忘记密码时使用原管理员账号的密码恢复流程。</p><p id="login-help" class="muted" role="status" hidden></p><button id="retry-session" type="button" class="secondary" hidden>重试管理员身份验证（无需重新登录）</button></div></section>
 <section id="dashboard" hidden><div class="card"><div class="flex" style="justify-content:space-between"><div><h2>客户融资申请</h2><p class="muted">由客户网站自动传入，无需导入。列表只显示脱敏个人信息。</p></div><button type="button" id="refresh">刷新申请列表</button></div><div id="counter" class="notice">正在加载客户申请…</div><div id="applications" aria-live="polite"></div></div>
 <div class="card" id="review-card" hidden><h2>审核客户申请</h2><p class="muted" id="application-id"></p><div class="grid"><div class="field"><label for="review-status">审核结果</label><select id="review-status"><option value="reviewing">审核中</option><option value="supplement_required">需要补充材料</option><option value="rejected">审核不通过</option><option value="approved">人工审核通过</option></select></div><div class="field"><label for="review-note">审核备注</label><textarea id="review-note" maxlength="1000" placeholder="拒绝或补件时请说明原因；修改审批条件时请注明原因"></textarea></div></div>
@@ -176,6 +176,7 @@ $('review-card').addEventListener('click',async ev=>{
 });
 setInterval(()=>{if(permitted&&document.visibilityState==='visible'&&$('review-card').hidden)void loadApplications()},60000);
 sb.auth.onAuthStateChange(()=>{ /* avoid synchronous token requests in auth callback */ });
-try{await enterAdmin()}finally{$('login-button').disabled=false}
+$('login-button').disabled=false;
+void enterAdmin();
 </script>
 </body></html>
